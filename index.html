@@ -1,0 +1,156 @@
+---
+layout: default
+title: Home
+---
+    <div id="slider">
+        <div class="flexslider">
+            <ul class="slides">
+                <li>
+                    <div class="slider-caption">
+                        <h1>Innovative Systems</h1>
+                        <p>Exploring the frontiers of Computer Engineering through research,
+                            <br><br>teaching, and collaborative projects.
+                        </p>
+                        <a href="projects.html">View Projects</a>
+                    </div>
+                    <img src="{{ site.baseurl }}/images/slide1.jpg" alt="" />
+                </li>
+                <li>
+                    <div class="slider-caption">
+                        <h1>Academic Research</h1>
+                        <p>Pioneering new architectures and algorithms for the next generation
+                            <br><br>of computing systems and intelligent devices.
+                        </p>
+                        <a href="projects.html">Learn More</a>
+                    </div>
+                    <img src="{{ site.baseurl }}/images/slide2.jpg" alt="" />
+                </li>
+                <li>
+                    <div class="slider-caption">
+                        <h1>Future Engineers</h1>
+                        <p>Dedicated to mentoring students and fostering a culture of
+                            <br><br>excellence in the field of Computer Engineering.
+                        </p>
+                        <a href="about-us.html">My Bio</a>
+                    </div>
+                    <img src="{{ site.baseurl }}/images/slide3.jpg" alt="" />
+                </li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div id="services">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="heading-section">
+                        <h2>Computer Engineering Professor</h2>
+                        <img src="{{ site.baseurl }}/images/under-heading.png" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 col-sm-6">
+                    <div class="service-item">
+                        <div class="icon">
+                            <i class="fa fa-pencil"></i>
+                        </div>
+                        <h4>Advanced Research</h4>
+                        <p style="text-align: justify; text-justify: inter-word;">Exploring the frontiers of Computer Engineering through research, teaching, and collaborative projects. Dedicated to solving complex problems in high-performance computing and architectural design.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="service-item">
+                        <div class="icon">
+                            <i class="fa fa-bullhorn"></i>
+                        </div>
+                        <h4>Course Catalog</h4>
+                        <p style="text-align: justify; text-justify: inter-word;">Comprehensive courses on Embedded Systems, Advanced Computer Architecture, and Digital Logic Design. Focused on providing students with both theoretical knowledge and practical skills.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="service-item">
+                        <div class="icon">
+                            <i class="fa fa-bell"></i>
+                        </div>
+                        <h4>Student Mentorship</h4>
+                        <p style="text-align: justify; text-justify: inter-word;">Providing guidance and mentorship to undergraduate and graduate students. Committed to fostering a culture of excellence and innovation in the next generation of engineers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Latest blog dynamically pulled from Jekyll -->
+    <div id="latest-blog">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="heading-section">
+                        <h2>Recent Posts</h2>
+                        <img src="{{ site.baseurl }}/images/under-heading.png" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                {% for post in site.posts limit:6 %}
+                <div class="col-md-4 col-sm-6">
+                    <div class="blog-post">
+                        <div class="blog-thumb">
+                            <img src="{{ site.baseurl }}/{{ post.image | default: 'images/blogpost1.jpg' }}" alt="" />
+                        </div>
+                        <div class="blog-content">
+                            <div class="content-show">
+                                <h4><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
+                                <span>{{ post.date | date: "%d %b %Y" }}</span>
+                            </div>
+                            <div class="content-hide">
+                                <p>{{ post.excerpt | strip_html | truncatewords: 20 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div id="testimonails">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="heading-section">
+                        <h2>Testimonials and Awards</h2>
+                        <img src="{{ site.baseurl }}/images/under-heading.png" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <div class="testimonails-slider">
+                        <ul class="slides">
+                            <li>
+                                <div class="testimonails-content">
+                                    <p>Sed egestas tincidunt mollis. Suspendisse rhoncus vitae enim et faucibus. Ut
+                                        dignissim nec arcu nec hendrerit sed arcu odio, sagittis vel diam in, malesuada
+                                        malesuada risus. Aenean a sem leo. Nam ultricies dolor et mi tempor, non
+                                        pulvinar felis sollicitudin.</p>
+                                    <h6>Jennifer - <a href="#">Chief Designer</a></h6>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="testimonails-content">
+                                    <p>Sed egestas tincidunt mollis. Suspendisse rhoncus vitae enim et faucibus. Ut
+                                        dignissim nec arcu nec hendrerit sed arcu odio, sagittis vel diam in, malesuada
+                                        malesuada risus. Aenean a sem leo. Nam ultricies dolor et mi tempor, non
+                                        pulvinar felis sollicitudin.</p>
+                                    <h6>Laureen - <a href="#">Marketing Executive</a></h6>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

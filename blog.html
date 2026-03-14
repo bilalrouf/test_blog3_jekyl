@@ -1,0 +1,62 @@
+---
+layout: default
+title: Blog
+---
+            <div id="heading">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="heading-content">
+                                <h2>Blog</h2>
+                                <span>Home / <a href="{{ site.baseurl }}/blog.html">Blog</a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="products-post">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div id="product-heading">
+                                <h2 id="blog-posts">Blog Posts</h2>
+                                <img src="{{ site.baseurl }}/images/under-heading.png" alt="" >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="filters col-md-12 col-xs-12">
+                            <ul id="filters" class="clearfix">
+                                <li><span class="filter" data-filter="all">All</span></li>
+                                <li><span class="filter" data-filter=".hardware">Hardware</span></li>
+                                <li><span class="filter" data-filter=".software">Software</span></li>
+                                <li><span class="filter" data-filter=".ai">AI/ML</span></li>
+                                <li><span class="filter" data-filter=".embedded">Embedded</span></li>
+                                <li><span class="filter" data-filter=".networks">Networks</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row" id="Container">
+                        {% for post in site.posts %}
+                        <div class="col-md-3 col-sm-6 mix portfolio-item {{ post.categories | join: ' ' | downcase }}">       
+                            <div class="portfolio-wrapper">                
+                                <div class="portfolio-thumb">
+                                    <img src="{{ site.baseurl }}/{{ post.image | default: 'images/product1.jpg' }}" alt="" />
+                                    <div class="hover">
+                                        <div class="hover-iner">
+                                            <a class="fancybox" href="{{ site.baseurl }}/{{ post.image | default: 'images/product1_big.jpg' }}"><img src="{{ site.baseurl }}/images/open-icon.png" alt="" /></a>
+                                            <span>{{ post.categories | first }}</span>
+                                        </div>
+                                    </div>
+                                </div>  
+                                <div class="label-text">
+                                    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                                    <span class="text-category">{{ post.categories | join: ' / ' }}</span>
+                                </div>
+                            </div>          
+                        </div>
+                        {% endfor %}
+                    </div>    
+                </div>
+            </div>
